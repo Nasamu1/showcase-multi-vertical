@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-950 font-body text-ink-100 antialiased;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent, #8b5cf6) 40%, transparent);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-ink-600;
+  }
+}
+
+@layer components {
+  /* Glassmorphism primitive — frosted blur, hairline border, soft shadow */
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply rounded-2xl border border-white/15 bg-ink-900/80 shadow-[0_16px_60px_-12px_rgba(0,0,0,0.8)] backdrop-blur-2xl;
+  }
+  /* Accent-tinted text helpers driven by the active vertical's --accent var */
+  .text-accent {
+    color: var(--accent);
+  }
+  .input-glass {
+    @apply w-full rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3 text-sm text-ink-100 placeholder-ink-300/60 outline-none transition focus:border-[color:var(--accent)] focus:bg-white/[0.08];
+  }
+  .label-sm {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-300;
+  }
+}
